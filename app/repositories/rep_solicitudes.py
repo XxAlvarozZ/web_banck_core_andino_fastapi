@@ -47,7 +47,7 @@ def _pkagencia_default(db: Session) -> int:
 
 
 def _pkasesor_default(db: Session) -> int:
-    return int(db.execute(text("SELECT MIN(pkasesor) FROM dasesor")).scalar() or 1)
+    return int(db.execute(text("SELECT pkasesor FROM dasesor WHERE codasesor = 'AS0031' LIMIT 1")).scalar() or 1)
 
 
 def nivel_por_monto(db: Session, monto: float):
